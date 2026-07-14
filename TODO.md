@@ -26,12 +26,13 @@ Obě nainstalované v `/Applications`, build vzniká v `build/` přes `zsh build
 
 ## Backlog
 
-- [ ] Nahrát na GitHub — nový repo `hues-colour-filtering-app`
 - [ ] Doladit hranice barevných košů podle reálné knihovny (až Michael projde výsledky)
 - [ ] Doladit práh Text-heavy (teď ≥ 10 % plochy textu, Little text < 2 %)
 - [ ] Kategorie (Typography / UI / 3D / Pattern / Photography…) přes lokální CLIP model — PROVĚŘENO, PROVEDITELNÉ, zatím odloženo. Zjištění: Apple oficiálně vydal MobileCLIP pro CoreML, model (~120 MB) už je stažený v `~/Library/Application Support/Hues/models/`. Znamenalo by to další indexovací průchod (podobně pomalý jako OCR) + ~půl dne práce (CLIP tokenizer ve Swiftu, CoreML inference, UI chipy). Rozhodnutí: až bude jasné, že to za to stojí.
 
 ## Poznámky
+
+- GitHub: https://github.com/michaeldolejs/hues-colour-filtering-app (private)
 
 - Index + náhledy: `~/Library/Application Support/Hues/` (index per složka)
 - Ladění barev: `Sources/Hues/ColorAnalyzer.swift` → `classify()`, test: `./.build/release/Hues --analyze <soubor>`
