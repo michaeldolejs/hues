@@ -21,7 +21,7 @@ Stačí Command Line Tools (bez Xcode):
 zsh build-app.sh
 ```
 
-Výsledek: `build/Hues.app` — přetáhni do `/Applications` nebo spouštěj odkud chceš.
+Výsledek: `build/Hues 1.1.app` a `build/Hues 1.0.app` a build je rovnou nainstaluje do `/Applications`. Na druhém Macu stačí jednou dvakrát kliknout na `build/Nainstalovat.command`, dál se Hues aktualizuje sám, když v Dropboxu přibude novější build.
 
 ## Ladění barev
 
