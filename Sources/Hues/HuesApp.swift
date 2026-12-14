@@ -8,6 +8,7 @@ struct HuesApp: App {
         // Needed when launched as a bare binary (swift run) so the window comes to front.
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate(ignoringOtherApps: true)
+        SelfUpdate.check(sharedBuild: "Hues/build")
     }
 
     var body: some Scene {
@@ -135,7 +136,7 @@ private struct NewTabCommand: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("New Tab") { openWindow(id: "main") }
+        Button(L("New Tab", "Nový panel")) { openWindow(id: "main") }
             .keyboardShortcut("t", modifiers: .command)
     }
 }

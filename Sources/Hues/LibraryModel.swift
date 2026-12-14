@@ -395,8 +395,8 @@ final class LibraryModel: ObservableObject {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Use This Folder"
-        panel.message = "Choose the folder with your inspiration images. Hues only reads it — nothing is moved or changed."
+        panel.prompt = L("Use This Folder", "Použít tuto složku")
+        panel.message = L("Choose the folder with your inspiration images. Hues only reads it — nothing is moved or changed.", "Vyberte složku s inspiračními obrázky. Hues ji jen čte — nic se nepřesouvá ani nemění.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         records = []
         selectedBin = nil
