@@ -1,3 +1,5 @@
+![Hues](docs/preview.png)
+
 # Hues
 
 Malá mac appka na barevné procházení inspirační složky (Dropbox) — jako barevný filtr v Eagle, ale nad tvou existující složkou. Jen čte, nic nepřesouvá ani nemění.
