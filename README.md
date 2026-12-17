@@ -24,7 +24,7 @@ Apple's Command Line Tools are enough (no Xcode):
 zsh build-app.sh
 ```
 
-This builds `build/Hues 1.1.app` and `build/Hues 1.0.app` and installs both into `/Applications`. On another Mac, double-click `build/Nainstalovat.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
+This builds `build/Hues 1.1.app` and `build/Hues 1.0.app` and installs both into `/Applications`. On another Mac, double-click `build/Install.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
 
 ## Tuning the colours
 

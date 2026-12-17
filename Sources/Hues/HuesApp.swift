@@ -136,7 +136,7 @@ private struct NewTabCommand: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button(L("New Tab", "Nový panel")) { openWindow(id: "main") }
+        Button("New Tab") { openWindow(id: "main") }
             .keyboardShortcut("t", modifiers: .command)
     }
 }

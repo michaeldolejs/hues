@@ -1,19 +1,10 @@
 import Foundation
 import SwiftUI
 
-/// UI language follows the first preferred system language: Czech when it starts with "cs", otherwise English.
-let systemIsCzech = Locale.preferredLanguages.first?.hasPrefix("cs") ?? false
-func L(_ en: String, _ cs: String) -> String { systemIsCzech ? cs : en }
-
-/// "12 items" / "12 položek" — count formatted with the system locale, Czech plural forms.
+/// "12 items" — count formatted with the system number format.
 func itemCountLabel(_ n: Int) -> String {
     let num = n.formatted()
-    if !systemIsCzech { return n == 1 ? "\(num) item" : "\(num) items" }
-    switch n {
-    case 1: return "\(num) položka"
-    case 2...4: return "\(num) položky"
-    default: return "\(num) položek"
-    }
+    return n == 1 ? "\(num) item" : "\(num) items"
 }
 
 enum ColorBin: String, CaseIterable, Codable, Identifiable {
@@ -23,18 +14,18 @@ enum ColorBin: String, CaseIterable, Codable, Identifiable {
 
     var label: String {
         switch self {
-        case .red:    return L("Red", "Červená")
-        case .orange: return L("Orange", "Oranžová")
-        case .yellow: return L("Yellow", "Žlutá")
-        case .green:  return L("Green", "Zelená")
-        case .cyan:   return L("Cyan", "Tyrkysová")
-        case .blue:   return L("Blue", "Modrá")
-        case .purple: return L("Purple", "Fialová")
-        case .pink:   return L("Pink", "Růžová")
-        case .brown:  return L("Brown", "Hnědá")
-        case .white:  return L("White", "Bílá")
-        case .gray:   return L("Gray", "Šedá")
-        case .black:  return L("Black", "Černá")
+        case .red:    return "Red"
+        case .orange: return "Orange"
+        case .yellow: return "Yellow"
+        case .green:  return "Green"
+        case .cyan:   return "Cyan"
+        case .blue:   return "Blue"
+        case .purple: return "Purple"
+        case .pink:   return "Pink"
+        case .brown:  return "Brown"
+        case .white:  return "White"
+        case .gray:   return "Gray"
+        case .black:  return "Black"
         }
     }
 
@@ -66,9 +57,9 @@ enum KindFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .all: return L("All", "Vše")
-        case .images: return L("Images", "Obrázky")
-        case .videos: return L("Videos", "Videa")
+        case .all: return "All"
+        case .images: return "Images"
+        case .videos: return "Videos"
         }
     }
 }
@@ -78,10 +69,10 @@ enum OrientationFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .all: return L("All", "Vše")
-        case .landscape: return L("Landscape", "Na šířku")
-        case .portrait: return L("Portrait", "Na výšku")
-        case .square: return L("Square", "Čtverec")
+        case .all: return "All"
+        case .landscape: return "Landscape"
+        case .portrait: return "Portrait"
+        case .square: return "Square"
         }
     }
 }
@@ -91,9 +82,9 @@ enum ChromaFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .all: return L("All", "Vše")
-        case .colorful: return L("Colorful", "Barevné")
-        case .mono: return L("Black & White", "Černobílé")
+        case .all: return "All"
+        case .colorful: return "Colorful"
+        case .mono: return "Black & White"
         }
     }
 }
@@ -103,9 +94,9 @@ enum TextFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .all: return L("All", "Vše")
-        case .textHeavy: return L("Text-heavy", "Hodně textu")
-        case .littleText: return L("Little or no text", "Málo nebo žádný text")
+        case .all: return "All"
+        case .textHeavy: return "Text-heavy"
+        case .littleText: return "Little or no text"
         }
     }
 }
@@ -115,9 +106,9 @@ enum PeopleFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .all: return L("All", "Vše")
-        case .withPeople: return L("With people", "S lidmi")
-        case .withoutPeople: return L("Without people", "Bez lidí")
+        case .all: return "All"
+        case .withPeople: return "With people"
+        case .withoutPeople: return "Without people"
         }
     }
 }
@@ -129,10 +120,10 @@ enum SortKey: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .dateAdded: return L("Date Added", "Datum přidání")
-        case .dateModified: return L("Date Modified", "Datum změny")
-        case .fileSize: return L("Size", "Velikost")
-        case .color: return L("Color", "Barva")
+        case .dateAdded: return "Date Added"
+        case .dateModified: return "Date Modified"
+        case .fileSize: return "Size"
+        case .color: return "Color"
         }
     }
 

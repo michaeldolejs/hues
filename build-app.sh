@@ -2,7 +2,7 @@
 # Builds both app variants into ./build — no Xcode needed, Command Line Tools are enough.
 #   Hues 1.0.app — "easy" build: color filters + sorting only, no Vision/OCR indexing
 #   Hues 1.1.app — full build: + kind/orientation/mono filters, text/people filters, OCR search
-# build/ syncs through Dropbox: on any Mac double-click build/Nainstalovat.command once,
+# build/ syncs through Dropbox: on any Mac double-click build/Install.command once,
 # after that the installed Hues updates itself whenever a newer build lands here.
 set -e
 cd "$(dirname "$0")"
@@ -26,6 +26,8 @@ build_variant() {
 
 build_variant "Hues 1.1" "1.1" ".build"
 build_variant "Hues 1.0" "1.0" ".build-lite" -Xswiftc -DLITE
-cp Nainstalovat.command build/ && chmod +x build/Nainstalovat.command
+cp Install.command build/ && chmod +x build/Install.command
+# Older installed builds look for the installer under its former name; keep that copy in build/ (gitignored).
+cp Install.command build/Nainstalovat.command && chmod +x build/Nainstalovat.command
 xattr -cr build/*.app
-zsh build/Nainstalovat.command
+zsh build/Install.command

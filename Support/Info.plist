@@ -15,7 +15,6 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
-		<string>cs</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Hues</string>

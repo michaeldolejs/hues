@@ -26,15 +26,15 @@ struct ContentView: View {
             Image(systemName: "paintpalette")
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
-            Text(L("Choose your inspiration folder", "Vyberte složku s inspirací"))
+            Text("Choose your inspiration folder")
                 .font(.title2)
-            Text(L("Hues only reads the folder — nothing is moved, renamed or changed.", "Hues složku jen čte — nic se nepřesouvá, nepřejmenovává ani nemění."))
+            Text("Hues only reads the folder — nothing is moved, renamed or changed.")
                 .foregroundStyle(.secondary)
-            Button(L("Choose Folder…", "Vybrat složku…")) { library.chooseFolder() }
+            Button("Choose Folder…") { library.chooseFolder() }
                 .keyboardShortcut(.defaultAction)
             if !library.recentFolders.isEmpty {
                 VStack(spacing: 6) {
-                    Text(L("Recent", "Nedávné"))
+                    Text("Recent")
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                         .padding(.top, 12)
@@ -68,7 +68,7 @@ struct ContentView: View {
         core.searchable(
             text: $library.searchText,
             placement: .toolbar,
-            prompt: L("Search filenames and text in images", "Hledat v názvech souborů a v textu obrázků")
+            prompt: "Search filenames and text in images"
         )
         #endif
     }
@@ -99,7 +99,7 @@ struct ContentView: View {
         HStack(spacing: 6) {
             ColorPicker("", selection: customColorBinding, supportsOpacity: false)
                 .labelsHidden()
-                .help(L("Filter by any color", "Filtrovat podle libovolné barvy"))
+                .help("Filter by any color")
             TextField("#hex", text: $library.customHex)
                 .textFieldStyle(.roundedBorder)
                 .font(.callout.monospaced())
@@ -113,31 +113,31 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                .help(L("Clear color filter", "Zrušit barevný filtr"))
+                .help("Clear color filter")
             }
         }
     }
 
     private var typeFilterMenu: some View {
         Menu {
-            Picker(L("Kind", "Typ"), selection: $library.kindFilter) {
+            Picker("Kind", selection: $library.kindFilter) {
                 ForEach(KindFilter.allCases) { Text($0.label).tag($0) }
             }
-            Picker(L("Orientation", "Orientace"), selection: $library.orientationFilter) {
+            Picker("Orientation", selection: $library.orientationFilter) {
                 ForEach(OrientationFilter.allCases) { Text($0.label).tag($0) }
             }
-            Picker(L("Color", "Barva"), selection: $library.chromaFilter) {
+            Picker("Color", selection: $library.chromaFilter) {
                 ForEach(ChromaFilter.allCases) { Text($0.label).tag($0) }
             }
-            Picker(L("Text", "Text"), selection: $library.textFilter) {
+            Picker("Text", selection: $library.textFilter) {
                 ForEach(TextFilter.allCases) { Text($0.label).tag($0) }
             }
-            Picker(L("People", "Lidé"), selection: $library.peopleFilter) {
+            Picker("People", selection: $library.peopleFilter) {
                 ForEach(PeopleFilter.allCases) { Text($0.label).tag($0) }
             }
             if library.hasTypeFilters {
                 Divider()
-                Button(L("Reset Filters", "Zrušit filtry")) { library.resetTypeFilters() }
+                Button("Reset Filters") { library.resetTypeFilters() }
             }
         } label: {
             Image(systemName: library.hasTypeFilters
@@ -146,7 +146,7 @@ struct ContentView: View {
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
-        .help(L("Filter by kind, orientation, color, text and people", "Filtrovat podle typu, orientace, barevnosti, textu a lidí"))
+        .help("Filter by kind, orientation, color, text and people")
     }
 
     private var customColorBinding: Binding<Color> {
@@ -172,7 +172,7 @@ struct ContentView: View {
         Button {
             library.selectBin(nil)
         } label: {
-            Text(L("All", "Vše"))
+            Text("All")
                 .font(.callout.weight(.medium))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
@@ -229,28 +229,28 @@ struct ContentView: View {
                                     NSItemProvider(contentsOf: record.url) ?? NSItemProvider()
                                 }
                                 .contextMenu {
-                                    Button(L("Open", "Otevřít")) { NSWorkspace.shared.open(record.url) }
-                                    Button(L("Quick Look", "Rychlý náhled")) {
+                                    Button("Open") { NSWorkspace.shared.open(record.url) }
+                                    Button("Quick Look") {
                                         claimQuickLookArrows()
                                         QuickLookController.shared.show(url: record.url)
                                     }
-                                    Button(L("Reveal in Finder", "Zobrazit ve Finderu")) {
+                                    Button("Reveal in Finder") {
                                         NSWorkspace.shared.activateFileViewerSelecting([record.url])
                                     }
                                     Divider()
-                                    Button(L("Copy", "Kopírovat")) {
+                                    Button("Copy") {
                                         let pb = NSPasteboard.general
                                         pb.clearContents()
                                         pb.writeObjects([record.url as NSURL])
                                     }
-                                    Button(L("Copy Path", "Kopírovat cestu")) {
+                                    Button("Copy Path") {
                                         let pb = NSPasteboard.general
                                         pb.clearContents()
                                         pb.setString(record.path, forType: .string)
                                     }
                                     Divider()
-                                    Button(L("Rename…", "Přejmenovat…")) { renamePrompt(record) }
-                                    Button(L("Move to Trash", "Přesunout do koše"), role: .destructive) {
+                                    Button("Rename…") { renamePrompt(record) }
+                                    Button("Move to Trash", role: .destructive) {
                                         library.moveToTrash(record)
                                     }
                                 }
@@ -298,10 +298,10 @@ struct ContentView: View {
 
     private func renamePrompt(_ record: ImageRecord) {
         let alert = NSAlert()
-        alert.messageText = L("Rename", "Přejmenovat")
+        alert.messageText = "Rename"
         alert.informativeText = record.fileName
-        alert.addButton(withTitle: L("Rename", "Přejmenovat"))
-        alert.addButton(withTitle: L("Cancel", "Zrušit"))
+        alert.addButton(withTitle: "Rename")
+        alert.addButton(withTitle: "Cancel")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 320, height: 24))
         field.stringValue = record.fileName
         alert.accessoryView = field
@@ -336,22 +336,22 @@ struct ContentView: View {
                 }
             }
             Menu {
-                Picker(L("Sort By", "Řadit podle"), selection: $library.sortKey) {
+                Picker("Sort By", selection: $library.sortKey) {
                     ForEach(SortKey.allCases) { key in
                         Text(key.label).tag(key)
                     }
                 }
                 .pickerStyle(.inline)
                 Divider()
-                Picker(L("Direction", "Směr"), selection: $library.sortAscending) {
-                    Text(L("Ascending", "Vzestupně")).tag(true)
-                    Text(L("Descending", "Sestupně")).tag(false)
+                Picker("Direction", selection: $library.sortAscending) {
+                    Text("Ascending").tag(true)
+                    Text("Descending").tag(false)
                 }
                 .pickerStyle(.inline)
             } label: {
                 Image(systemName: "arrow.up.arrow.down")
             }
-            .help(L("Sort: ", "Řazení: ") + library.sortKey.label)
+            .help("Sort: " + library.sortKey.label)
             Slider(value: $library.thumbSize, in: 120...340)
                 .frame(width: 120)
             Button {
@@ -364,14 +364,14 @@ struct ContentView: View {
             } label: {
                 Image(systemName: "arrow.clockwise")
             }
-            .help(L("Rescan folder", "Znovu prohledat složku"))
+            .help("Rescan folder")
             .disabled(library.isIndexing)
             Button {
                 library.chooseFolder()
             } label: {
                 Image(systemName: "folder")
             }
-            .help(L("Change folder", "Změnit složku"))
+            .help("Change folder")
         }
     }
 }
