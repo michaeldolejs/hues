@@ -2,40 +2,41 @@
 
 # Hues
 
-Malá mac appka na barevné procházení inspirační složky (Dropbox) — jako barevný filtr v Eagle, ale nad tvou existující složkou. Jen čte, nic nepřesouvá ani nemění.
+A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have (for example in Dropbox). It only reads: nothing is moved or changed.
 
-## Jak to funguje
+## How it works
 
-- Při prvním spuštění vybereš složku (např. Dropbox `Inspiration`)
-- Appka na pozadí projde obrázky a videa, spočítá dominantní barvy a uloží si index + náhledy do `~/Library/Application Support/Hues/` (do tvé složky se nikdy nezapisuje)
-- Nahoře barevná kolečka → klik filtruje grid podle barvy
-- Vedle nich color picker + hex pole → filtr podle libovolné barvy (řadí dle podobnosti, Lab/deltaE)
-- Řazení v toolbaru: datum přidání, datum změny, velikost, barva (duha), poměr stran, formát
-- Klik = výběr, šipky = pohyb po gridu jako ve Finderu, mezerník = Quick Look (šipky fungují i s otevřeným náhledem), dvojklik = otevřít, pravý klik = další akce
-- Nové soubory ve složce se detekují automaticky (FSEvents), případně tlačítko refresh
-- Index se ukládá průběžně — appku lze kdykoli vypnout, práce se neztratí
+- On first launch you pick a folder (for example a Dropbox `Inspiration` folder).
+- In the background the app goes through the images and videos, works out their dominant colours and keeps an index and thumbnails in `~/Library/Application Support/Hues/`. It never writes into your folder.
+- Colour dots at the top filter the grid by colour.
+- Next to them, a colour picker and hex field filter by any colour, sorted by similarity (Lab / deltaE).
+- Sorting in the toolbar: date added, date modified, size, colour (rainbow), aspect ratio, format.
+- Click selects, arrow keys move around the grid like in Finder, Space opens Quick Look (arrows keep working while it's open), double-click opens, right-click shows more actions.
+- New files in the folder are picked up automatically (FSEvents), or with the refresh button.
+- The index is saved as it goes, so you can quit the app at any time without losing work.
+- The UI follows the system language (English or Czech).
 
 ## Build
 
-Stačí Command Line Tools (bez Xcode):
+Apple's Command Line Tools are enough (no Xcode):
 
 ```
 zsh build-app.sh
 ```
 
-Výsledek: `build/Hues 1.1.app` a `build/Hues 1.0.app` a build je rovnou nainstaluje do `/Applications`. Na druhém Macu stačí jednou dvakrát kliknout na `build/Nainstalovat.command`, dál se Hues aktualizuje sám, když v Dropboxu přibude novější build.
+This builds `build/Hues 1.1.app` and `build/Hues 1.0.app` and installs both into `/Applications`. On another Mac, double-click `build/Nainstalovat.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
 
-## Ladění barev
+## Tuning the colours
 
-Klasifikátor je v `Sources/Hues/ColorAnalyzer.swift` (funkce `classify` — HSV prahy).
-Na testování konkrétního souboru:
+The classifier lives in `Sources/Hues/ColorAnalyzer.swift` (the `classify` function, HSV thresholds).
+To test a specific file:
 
 ```
-./.build/release/Hues --analyze cesta/k/obrazku.png
+./.build/release/Hues --analyze path/to/image.png
 ```
 
-Vypíše dominantní hex a procenta jednotlivých barevných košů.
+It prints the dominant hex and the share of each colour bin.
 
-## Formáty
+## Formats
 
-Obrázky: JPG, PNG, GIF, WebP, HEIC, TIFF, BMP, AVIF · Videa: MP4, MOV, M4V, WebM (náhled = první frame přes QuickLook). Dropbox online-only soubory se při indexaci automaticky načtou/stáhnou.
+Images: JPG, PNG, GIF, WebP, HEIC, TIFF, BMP, AVIF · Videos: MP4, MOV, M4V, WebM (thumbnail = first frame via Quick Look). Dropbox online-only files are fetched automatically while indexing.
