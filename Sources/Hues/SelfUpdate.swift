@@ -7,6 +7,8 @@ import AppKit
 /// reinstalls and reopens the app, and quits.
 enum SelfUpdate {
     static func check(sharedBuild relativePath: String) {
+        // A copy from GitHub Releases updates through GitHub and never runs an installer from Dropbox.
+        if ReleaseCheck.repo != nil { return }
         DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 2) {
             let me = Bundle.main.bundleURL
             guard me.pathExtension == "app", let dir = sharedFolder(relativePath),

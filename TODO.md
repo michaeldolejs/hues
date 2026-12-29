@@ -26,17 +26,14 @@ Both are installed in `/Applications`; the build lands in `build/` via `zsh buil
 
 ## Backlog
 
-- [ ] Fine-tune the color bin boundaries against a real library (once Michael has gone through the results)
+- [ ] Fine-tune the color bin boundaries against a real library
 - [ ] Fine-tune the Text-heavy threshold (currently >= 10 % text area, Little text < 2 %)
 - [ ] Categories (Typography / UI / 3D / Pattern / Photography…) via a local CLIP model — CHECKED, FEASIBLE, postponed for now. Findings: Apple officially released MobileCLIP for CoreML, and the model (~120 MB) is already downloaded in `~/Library/Application Support/Hues/models/`. It would mean another indexing pass (about as slow as OCR) + roughly half a day of work (CLIP tokenizer in Swift, CoreML inference, UI chips). Decision: once it is clear it is worth it.
 
 ## Notes
 
-- GitHub: git@github.com:michaeldolejs/hues.git
-
 - Index + previews: `~/Library/Application Support/Hues/` (one index per folder)
 - Color tuning: `Sources/Hues/ColorAnalyzer.swift` → `classify()`, test: `./.build/release/Hues --analyze <file>`
 - Color dot threshold: `LibraryModel.filterThreshold` (0.20 = 20 % of the area)
 - Color filter tolerance: `LibraryModel.customColorTolerance` (deltaE, default 25)
-- "Date Added" for files bulk-synced by Dropbox on 22 May 2026 is the sync date, not the original save date — for old items Date Modified is more meaningful. New files already have the correct added date.
 - Do not launch the apps from the Dropbox folder (the file provider blocks them) — hence the install into /Applications

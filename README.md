@@ -2,7 +2,15 @@
 
 # Hues
 
-A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have (for example in Dropbox). It only reads: nothing is moved or changed.
+A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have (for example in Dropbox). Browsing never moves or changes your files; Rename and Move to Trash happen only when you choose them.
+
+## Download
+
+**[Download the latest Hues (DMG)](https://github.com/michaeldolejs/hues/releases/latest)**, open it and drag Hues into Applications. Requires macOS 14 or later, Apple Silicon or Intel.
+
+Hues isn't signed with an Apple Developer ID, so macOS blocks the first launch. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+When a new version comes out, Hues tells you and offers the download. Everything runs on your Mac: your images are never uploaded anywhere.
 
 ## How it works
 
@@ -14,7 +22,7 @@ A small Mac app for browsing an inspiration folder by colour, like the colour fi
 - Click selects, arrow keys move around the grid like in Finder, Space opens Quick Look (arrows keep working while it's open), double-click opens, right-click shows more actions.
 - New files in the folder are picked up automatically (FSEvents), or with the refresh button.
 - The index is saved as it goes, so you can quit the app at any time without losing work.
-- The UI follows the system language (English or Czech).
+- The UI is in English.
 
 ## Build
 
@@ -40,3 +48,7 @@ It prints the dominant hex and the share of each colour bin.
 ## Formats
 
 Images: JPG, PNG, GIF, WebP, HEIC, TIFF, BMP, AVIF · Videos: MP4, MOV, M4V, WebM (thumbnail = first frame via Quick Look). Dropbox online-only files are fetched automatically while indexing.
+
+## Contact
+
+Questions or problems: [michael.dolejs@me.com](mailto:michael.dolejs@me.com)

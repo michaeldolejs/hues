@@ -9,6 +9,7 @@ struct HuesApp: App {
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate(ignoringOtherApps: true)
         SelfUpdate.check(sharedBuild: "Hues/build")
+        ReleaseCheck.start()
     }
 
     var body: some Scene {
