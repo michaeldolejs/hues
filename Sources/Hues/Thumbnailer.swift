@@ -11,7 +11,7 @@ enum ThumbnailError: Error {
 enum Thumbnailer {
 
     /// QuickLook handles images and videos (first frame) uniformly,
-    /// and can pull thumbnails for File Provider (Dropbox online-only) items.
+    /// and can pull thumbnails for File Provider (online-only) items.
     static func generate(for url: URL, maxPixel: CGFloat = 400) async throws -> CGImage {
         let request = QLThumbnailGenerator.Request(
             fileAt: url,
