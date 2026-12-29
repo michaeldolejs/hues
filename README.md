@@ -2,7 +2,7 @@
 
 # Hues
 
-A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have (for example in Dropbox). Browsing never moves or changes your files; Rename and Move to Trash happen only when you choose them.
+A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have. Browsing never moves or changes your files; Rename and Move to Trash happen only when you choose them.
 
 ## Download
 
@@ -14,7 +14,7 @@ When a new version comes out, Hues tells you and offers the download. Everything
 
 ## How it works
 
-- On first launch you pick a folder (for example a Dropbox `Inspiration` folder).
+- On first launch you pick a folder with your images.
 - In the background the app goes through the images and videos, works out their dominant colours and keeps an index and thumbnails in `~/Library/Application Support/Hues/`. It never writes into your folder.
 - Colour dots at the top filter the grid by colour.
 - Next to them, a colour picker and hex field filter by any colour, sorted by similarity (Lab / deltaE).
@@ -32,7 +32,7 @@ Apple's Command Line Tools are enough (no Xcode):
 zsh build-app.sh
 ```
 
-This builds `build/Hues.app` and installs it into `/Applications`. On another Mac, double-click `build/Install.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
+This builds `build/Hues.app` and installs it into `/Applications`.
 
 ## Tuning the colours
 
@@ -47,7 +47,7 @@ It prints the dominant hex and the share of each colour bin.
 
 ## Formats
 
-Images: JPG, PNG, GIF, WebP, HEIC, TIFF, BMP, AVIF · Videos: MP4, MOV, M4V, WebM (thumbnail = first frame via Quick Look). Dropbox online-only files are fetched automatically while indexing.
+Images: JPG, PNG, GIF, WebP, HEIC, TIFF, BMP, AVIF · Videos: MP4, MOV, M4V, WebM (thumbnail = first frame via Quick Look). Online-only files in cloud folders are downloaded while indexing.
 
 ## Contact
 
