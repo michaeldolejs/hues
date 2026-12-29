@@ -2,7 +2,7 @@
 
 # Hues
 
-A small Mac app for browsing an inspiration folder by colour, like the colour filter in Eagle, but on top of the folder you already have. Browsing never moves or changes your files; Rename and Move to Trash happen only when you choose them.
+A small Mac app for browsing a folder of images and videos by colour. Browsing never moves or changes your files; Rename and Move to Trash happen only when you choose them.
 
 ## Download
 
