@@ -18,7 +18,7 @@ When a new version comes out, Hues tells you and offers the download. Everything
 - In the background the app goes through the images and videos, works out their dominant colours and keeps an index and thumbnails in `~/Library/Application Support/Hues/`. It never writes into your folder.
 - Colour dots at the top filter the grid by colour.
 - Next to them, a colour picker and hex field filter by any colour, sorted by similarity (Lab / deltaE).
-- Sorting in the toolbar: date added, date modified, size, colour (rainbow), aspect ratio, format.
+- Sorting in the toolbar: date added, date modified, size, colour (rainbow).
 - Click selects, arrow keys move around the grid like in Finder, Space opens Quick Look (arrows keep working while it's open), double-click opens, right-click shows more actions.
 - New files in the folder are picked up automatically (FSEvents), or with the refresh button.
 - The index is saved as it goes, so you can quit the app at any time without losing work.
@@ -32,7 +32,7 @@ Apple's Command Line Tools are enough (no Xcode):
 zsh build-app.sh
 ```
 
-This builds `build/Hues 1.1.app` and `build/Hues 1.0.app` and installs both into `/Applications`. On another Mac, double-click `build/Install.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
+This builds `build/Hues.app` and installs it into `/Applications`. On another Mac, double-click `build/Install.command` once; after that Hues updates itself whenever a newer build appears in Dropbox.
 
 ## Tuning the colours
 

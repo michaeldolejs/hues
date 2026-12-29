@@ -52,67 +52,6 @@ struct PaletteColor: Codable, Hashable {
     var weight: Double
 }
 
-enum KindFilter: String, CaseIterable, Identifiable {
-    case all, images, videos
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .all: return "All"
-        case .images: return "Images"
-        case .videos: return "Videos"
-        }
-    }
-}
-
-enum OrientationFilter: String, CaseIterable, Identifiable {
-    case all, landscape, portrait, square
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .all: return "All"
-        case .landscape: return "Landscape"
-        case .portrait: return "Portrait"
-        case .square: return "Square"
-        }
-    }
-}
-
-enum ChromaFilter: String, CaseIterable, Identifiable {
-    case all, colorful, mono
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .all: return "All"
-        case .colorful: return "Colorful"
-        case .mono: return "Black & White"
-        }
-    }
-}
-
-enum TextFilter: String, CaseIterable, Identifiable {
-    case all, textHeavy, littleText
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .all: return "All"
-        case .textHeavy: return "Text-heavy"
-        case .littleText: return "Little or no text"
-        }
-    }
-}
-
-enum PeopleFilter: String, CaseIterable, Identifiable {
-    case all, withPeople, withoutPeople
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .all: return "All"
-        case .withPeople: return "With people"
-        case .withoutPeople: return "Without people"
-        }
-    }
-}
-
 enum SortKey: String, CaseIterable, Identifiable {
     case dateAdded, dateModified, fileSize, color
 
@@ -150,20 +89,11 @@ struct ImageRecord: Codable, Identifiable, Hashable {
     /// Thumbnail pixel dimensions — preserve the original's aspect ratio.
     var thumbW: Int?
     var thumbH: Int?
-    /// Vision pass results; nil = not yet processed.
-    var ocrText: String?
-    var textCoverage: Double?
-    var faceCount: Int?
 
     var id: String { path }
     var url: URL { URL(fileURLWithPath: path) }
     var fileName: String { (path as NSString).lastPathComponent }
     var ext: String { (path as NSString).pathExtension.lowercased() }
-
-    var ratio: Double? {
-        guard let w = thumbW, let h = thumbH, h > 0 else { return nil }
-        return Double(w) / Double(h)
-    }
 
     var tooltip: String {
         var parts = [fileName]
@@ -175,37 +105,6 @@ struct ImageRecord: Codable, Identifiable, Hashable {
 
     func matches(_ bin: ColorBin) -> Bool {
         (weights[bin.rawValue] ?? 0) >= LibraryModel.filterThreshold
-    }
-
-    /// True when the image is (nearly) achromatic — black, white and gray cover ≥ 90 % of pixels.
-    var isMono: Bool {
-        let achromatic = (weights[ColorBin.black.rawValue] ?? 0)
-            + (weights[ColorBin.white.rawValue] ?? 0)
-            + (weights[ColorBin.gray.rawValue] ?? 0)
-        return achromatic >= 0.9
-    }
-
-    func matchesOrientation(_ filter: OrientationFilter) -> Bool {
-        guard filter != .all else { return true }
-        guard let ratio else { return false }
-        switch filter {
-        case .landscape: return ratio > 1.05
-        case .portrait: return ratio < 0.95
-        case .square: return (0.95...1.05).contains(ratio)
-        case .all: return true
-        }
-    }
-
-    func matchesText(_ filter: TextFilter) -> Bool {
-        guard filter != .all else { return true }
-        guard let coverage = textCoverage else { return false }
-        return filter == .textHeavy ? coverage >= 0.10 : coverage < 0.02
-    }
-
-    func matchesPeople(_ filter: PeopleFilter) -> Bool {
-        guard filter != .all else { return true }
-        guard let count = faceCount else { return false }
-        return filter == .withPeople ? count > 0 : count == 0
     }
 
     /// Smallest perceptual distance from `target` to this image's palette, or nil if no color data.

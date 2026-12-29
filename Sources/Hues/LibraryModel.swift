@@ -26,25 +26,6 @@ final class LibraryModel: ObservableObject {
         didSet { sortAscending = sortKey.defaultAscending }
     }
     @Published var sortAscending = SortKey.dateAdded.defaultAscending
-    @Published var kindFilter: KindFilter = .all
-    @Published var orientationFilter: OrientationFilter = .all
-    @Published var chromaFilter: ChromaFilter = .all
-    @Published var textFilter: TextFilter = .all
-    @Published var peopleFilter: PeopleFilter = .all
-    @Published var searchText = ""
-
-    var hasTypeFilters: Bool {
-        kindFilter != .all || orientationFilter != .all || chromaFilter != .all
-            || textFilter != .all || peopleFilter != .all
-    }
-
-    func resetTypeFilters() {
-        kindFilter = .all
-        orientationFilter = .all
-        chromaFilter = .all
-        textFilter = .all
-        peopleFilter = .all
-    }
     @Published var selectedPath: String? {
         didSet {
             if let selectedPath {
@@ -86,36 +67,8 @@ final class LibraryModel: ObservableObject {
         UserDefaults.standard.set(Array(list.prefix(6)), forKey: "recentFolders")
     }
 
-    /// Records passing the kind/orientation/color-type/text/people/search filters, before color filtering.
-    private var baseRecords: [ImageRecord] {
-        let query = searchText.trimmingCharacters(in: .whitespaces)
-            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-        guard hasTypeFilters || !query.isEmpty else { return records }
-        return records.filter { record in
-            switch kindFilter {
-            case .images: if record.isVideo { return false }
-            case .videos: if !record.isVideo { return false }
-            case .all: break
-            }
-            guard record.matchesOrientation(orientationFilter) else { return false }
-            switch chromaFilter {
-            case .colorful: if record.isMono { return false }
-            case .mono: if !record.isMono { return false }
-            case .all: break
-            }
-            guard record.matchesText(textFilter),
-                  record.matchesPeople(peopleFilter) else { return false }
-            if !query.isEmpty {
-                let haystack = (record.fileName + " " + (record.ocrText ?? ""))
-                    .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-                guard haystack.contains(query) else { return false }
-            }
-            return true
-        }
-    }
-
     var filteredRecords: [ImageRecord] {
-        let base = baseRecords
+        let base = records
         if let custom = customColor {
             // custom color filter always sorts by match closeness
             let target = ColorAnalyzer.lab(r: custom.r, g: custom.g, b: custom.b)
@@ -236,7 +189,7 @@ final class LibraryModel: ObservableObject {
     }
 
     func count(for bin: ColorBin) -> Int {
-        baseRecords.reduce(0) { $0 + ($1.matches(bin) ? 1 : 0) }
+        records.reduce(0) { $0 + ($1.matches(bin) ? 1 : 0) }
     }
 
     // MARK: - Setup
@@ -277,65 +230,7 @@ final class LibraryModel: ObservableObject {
         Task {
             await migratePalettesIfNeeded()
             await rescan()
-            #if !LITE
-            await visionPass()
-            #endif
         }
-    }
-
-    /// Background OCR + face detection for records that don't have it yet.
-    /// Checkpoints often — OCR is the slowest pass and must survive quitting.
-    func visionPass() async {
-        guard folderURL != nil, !isIndexing else { return }
-        let pending = records.filter { $0.textCoverage == nil }
-        guard !pending.isEmpty else { return }
-        isIndexing = true
-        progressTotal = pending.count
-        progressDone = 0
-        defer { isIndexing = false }
-
-        var updated: [String: ImageRecord] = [:]
-        await withTaskGroup(of: ImageRecord.self) { group in
-            var iterator = pending.makeIterator()
-            var active = 0
-
-            func addNext() {
-                guard var record = iterator.next() else { return }
-                let thumbURL = self.thumbURL(for: record.path)
-                group.addTask(priority: .utility) {
-                    if let vision = VisionAnalyzer.analyze(
-                        fileURL: record.url, isVideo: record.isVideo, thumbURL: thumbURL
-                    ) {
-                        record.ocrText = vision.text
-                        record.textCoverage = vision.textCoverage
-                        record.faceCount = vision.faceCount
-                    } else {
-                        // mark as processed so it isn't retried forever
-                        record.ocrText = ""
-                        record.textCoverage = 0
-                        record.faceCount = 0
-                    }
-                    return record
-                }
-                active += 1
-            }
-
-            for _ in 0..<4 { addNext() }
-            while active > 0 {
-                guard let record = await group.next() else { break }
-                active -= 1
-                updated[record.path] = record
-                progressDone += 1
-                if progressDone % 25 == 0 {
-                    records = records.map { updated[$0.path] ?? $0 }
-                    saveIndex()
-                }
-                addNext()
-            }
-        }
-
-        records = records.map { updated[$0.path] ?? $0 }
-        saveIndex()
     }
 
     /// Recomputes color data for records saved before palette support,
@@ -408,12 +303,7 @@ final class LibraryModel: ObservableObject {
     private func startWatching() {
         guard let folderURL else { return }
         watcher = FolderWatcher(path: folderURL.path) { [weak self] in
-            Task {
-                await self?.rescan()
-                #if !LITE
-                await self?.visionPass()
-                #endif
-            }
+            Task { await self?.rescan() }
         }
     }
 

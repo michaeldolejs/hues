@@ -55,22 +55,12 @@ struct ContentView: View {
 
     // MARK: - Browser
 
-    @ViewBuilder
     private var browser: some View {
-        let core = VStack(spacing: 0) {
+        VStack(spacing: 0) {
             filterBar
             Divider()
             grid
         }
-        #if LITE
-        core
-        #else
-        core.searchable(
-            text: $library.searchText,
-            placement: .toolbar,
-            prompt: "Search filenames and text in images"
-        )
-        #endif
     }
 
     private var filterBar: some View {
@@ -81,10 +71,6 @@ struct ContentView: View {
             }
             Divider().frame(height: 18)
             customColorControls
-            #if !LITE
-            Divider().frame(height: 18)
-            typeFilterMenu
-            #endif
             Spacer()
             Text(itemCountLabel(library.filteredRecords.count))
                 .font(.callout)
@@ -116,37 +102,6 @@ struct ContentView: View {
                 .help("Clear color filter")
             }
         }
-    }
-
-    private var typeFilterMenu: some View {
-        Menu {
-            Picker("Kind", selection: $library.kindFilter) {
-                ForEach(KindFilter.allCases) { Text($0.label).tag($0) }
-            }
-            Picker("Orientation", selection: $library.orientationFilter) {
-                ForEach(OrientationFilter.allCases) { Text($0.label).tag($0) }
-            }
-            Picker("Color", selection: $library.chromaFilter) {
-                ForEach(ChromaFilter.allCases) { Text($0.label).tag($0) }
-            }
-            Picker("Text", selection: $library.textFilter) {
-                ForEach(TextFilter.allCases) { Text($0.label).tag($0) }
-            }
-            Picker("People", selection: $library.peopleFilter) {
-                ForEach(PeopleFilter.allCases) { Text($0.label).tag($0) }
-            }
-            if library.hasTypeFilters {
-                Divider()
-                Button("Reset Filters") { library.resetTypeFilters() }
-            }
-        } label: {
-            Image(systemName: library.hasTypeFilters
-                ? "line.3.horizontal.decrease.circle.fill"
-                : "line.3.horizontal.decrease.circle")
-        }
-        .menuStyle(.borderlessButton)
-        .fixedSize()
-        .help("Filter by kind, orientation, color, text and people")
     }
 
     private var customColorBinding: Binding<Color> {
@@ -355,12 +310,7 @@ struct ContentView: View {
             Slider(value: $library.thumbSize, in: 120...340)
                 .frame(width: 120)
             Button {
-                Task {
-                    await library.rescan()
-                    #if !LITE
-                    await library.visionPass()
-                    #endif
-                }
+                Task { await library.rescan() }
             } label: {
                 Image(systemName: "arrow.clockwise")
             }

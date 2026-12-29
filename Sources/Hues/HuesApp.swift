@@ -39,11 +39,6 @@ struct HuesApp: App {
                         .map { String(format: "%@ %.0f%%", $0.key, $0.value * 100) }
                         .joined(separator: ", ")
                     print("\(url.lastPathComponent): \(analysis.dominantHex) — \(bins)")
-                    if let vision = VisionAnalyzer.analyze(fileURL: url, isVideo: false, thumbURL: url) {
-                        let snippet = vision.text.prefix(80)
-                        print(String(format: "  text %.0f%%, faces %d — \"%@\"",
-                                     vision.textCoverage * 100, vision.faceCount, String(snippet)))
-                    }
                 } else {
                     print("\(url.lastPathComponent): thumbnail FAILED")
                 }
