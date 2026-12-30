@@ -1,6 +1,7 @@
 #!/bin/zsh
-# Builds Hues.app into ./build — no Xcode needed, Command Line Tools are enough.
-# To install a finished build, double-click build/Install.command once,
+# Builds Hues.app into ./build.noindex — no Xcode needed, Command Line Tools are enough.
+# (.noindex keeps Spotlight from listing the shared build as a second app icon.)
+# To install a finished build, double-click build.noindex/Install.command once,
 # after that the installed Hues updates itself whenever a newer build lands here.
 # Release mode (GitHub Actions): RELEASE_VERSION=1.0 GITHUB_REPO=owner/repo ./build-app.sh
 #   builds a universal Hues.app and packs dist/Hues-<version>.dmg; installs nothing.
@@ -38,7 +39,7 @@ if [[ -n "$RELEASE_VERSION" ]]; then
 fi
 
 swift build -c release
-APP="build/Hues.app"
+APP="build.noindex/Hues.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/Hues "$APP/Contents/MacOS/Hues"
@@ -49,6 +50,6 @@ cp Support/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 codesign --force -s - "$APP"
 echo "Built: $PWD/$APP"
 
-cp Install.command build/ && chmod +x build/Install.command
-xattr -cr build/*.app
-zsh build/Install.command
+cp Install.command build.noindex/ && chmod +x build.noindex/Install.command
+xattr -cr build.noindex/*.app
+zsh build.noindex/Install.command

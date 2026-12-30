@@ -1,6 +1,7 @@
 .build/
 .build-lite/
 build/
+build.noindex/
 .DS_Store
 dist/
 TODO.md

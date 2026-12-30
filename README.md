@@ -32,7 +32,7 @@ Apple's Command Line Tools are enough (no Xcode):
 zsh build-app.sh
 ```
 
-This builds `build/Hues.app` and installs it into `/Applications`.
+This builds `build.noindex/Hues.app` and installs it into `/Applications`. (The `.noindex` suffix keeps Spotlight from listing the build output as a second copy of the app.)
 
 ## Tuning the colours
 

@@ -8,7 +8,7 @@ struct HuesApp: App {
         // Needed when launched as a bare binary (swift run) so the window comes to front.
         NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate(ignoringOtherApps: true)
-        SelfUpdate.check(sharedBuild: "Hues/build")
+        SelfUpdate.check(sharedBuild: "Hues/build.noindex")
         ReleaseCheck.start()
     }
 
